@@ -1,7 +1,13 @@
-#ACTION {^!!SOUND(%1)$}
+#ACTION {^!!SOUND({[a-zA-Z0-9_/]+\.[a-zA-Z0-9]+} V=%d %*)$}
 {
 	#variable {MSP[LAST]} {%1};
-	PLAY %1
+	PLAY_EFFECT %1 %2
+}
+{9}
+
+#ACTION {^!!SOUND(Off)$}
+{
+	#system {pkill -f '^play -qV0 StickMUDSounds/sounds/.* vol '}
 }
 {9}
 
@@ -27,6 +33,25 @@
 	#if {${MSP[SOUND]}}
 	{
 		#line {substitute} {escape} #system {play -qV0 "$($shuf -n1 -e sounds/%1)" gain ${MSP[VOLUME]} &> /dev/null &}
+	}
+}
+{9}
+
+#ALIAS {^PLAY_EFFECT %S %d$}
+{
+	#if {!&{MSP[VOLUME]}}
+	{
+		#variable {MSP[VOLUME]} {0}
+	};
+	#if {!&{MSP[SOUND]}}
+	{
+		#variable {MSP[SOUND]} {1}
+	};
+	#if {${MSP[SOUND]}}
+	{
+		#local {vol} {};
+		#math {vol} {%2.00 / 100};
+		#system {play -qV0 StickMUDSounds/sounds/%1 vol $vol gain ${MSP[VOLUME]} > /dev/null 2>&1 &}
 	}
 }
 {9}
