@@ -11,6 +11,13 @@
 }
 {9}
 
+#ACTION {^!!SOUND({[a-zA-Z0-9_/-]+[.][a-zA-Z0-9]+})$}
+{
+	#variable {MSP[LAST]} {%1};
+	PLAY %1
+}
+{9}
+
 #ACTION {^Audible sound is {ON|OFF}.$}
 {
 	#variable {MSP[SOUND]} {%1};
